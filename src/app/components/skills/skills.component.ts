@@ -50,7 +50,7 @@ export class SkillsComponent implements AfterViewInit, OnDestroy {
       icon: "🏗",
       name: "Frameworks",
       color: "#76e4b0",
-      skills: ["Spring Boot", "Java Desktopn", "Angular", "Node.js", "React"],
+      skills: ["Spring Boot", "Java Desktop", "Angular", "Node.js", "React"],
     },
     {
       icon: "🗄",
@@ -68,7 +68,7 @@ export class SkillsComponent implements AfterViewInit, OnDestroy {
       icon: "🔧",
       name: "Tools",
       color: "#63b3ed",
-      skills: ["GitLab", "Apache Kafka", "Git", "Docker", "Jira", ""],
+      skills: ["GitLab", "Apache Kafka", "Git", "Docker", "Jira"],
     },
     {
       icon: "☁",
