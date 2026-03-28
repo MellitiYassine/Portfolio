@@ -46,7 +46,7 @@ export class ContactComponent implements AfterViewInit, OnDestroy {
     {
       prompt: "$",
       cmd: "echo $STACK",
-      output: "Spring Boot · Java Desktop ·Angular · Kafka · AWS",
+      output: "Spring Boot · Java Desktop · Angular · Kafka · AWS",
     },
     {
       prompt: "$",
