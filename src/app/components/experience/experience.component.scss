@@ -1,0 +1,180 @@
+.exp-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 1px solid var(--border);
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  margin-left: -1px;
+  position: relative;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  &.active {
+    border-left-color: var(--tab-color, var(--accent));
+    background: rgba(99, 179, 237, 0.04);
+  }
+
+  .tab-num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+
+  .tab-co {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color 0.2s;
+  }
+
+  &.active .tab-co {
+    color: var(--text-primary);
+  }
+
+  .tab-arrow {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-left: auto;
+  }
+}
+
+.job-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  animation: panelIn 0.3s ease both;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.job-header {
+  margin-bottom: 1.5rem;
+}
+
+.job-role {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+
+  .job-at {
+    color: var(--text-muted);
+    font-weight: 400;
+    margin: 0 0.2rem;
+  }
+}
+
+.job-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.job-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.job-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent-2);
+  background: rgba(118, 228, 176, 0.08);
+  border: 1px solid rgba(118, 228, 176, 0.2);
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+
+  li {
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.75;
+    padding-left: 1.4rem;
+    position: relative;
+
+    &::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.72rem;
+      top: 0.22rem;
+    }
+  }
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .exp-layout {
+    grid-template-columns: 1fr;
+  }
+  .tab-list {
+    flex-direction: row;
+    border-left: none;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    margin-left: 0;
+    margin-bottom: -1px;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    border-bottom-color: var(--tab-color, var(--accent));
+    border-left: none;
+  }
+}

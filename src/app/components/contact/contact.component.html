@@ -1,0 +1,62 @@
+<section id="contact">
+  <div class="container">
+    <p class="section-label">06. Contact</p>
+    <h2 class="section-title">
+      Let's Build<br /><span class="accent">Something Together</span>
+    </h2>
+
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="contact-intro">
+          Whether you have a role in mind, a project to collaborate on, or just
+          want to say hello — my inbox is always open. I'll get back to you as
+          soon as possible.
+        </p>
+
+        <div class="contact-links">
+          <a
+            class="contact-item"
+            *ngFor="let c of contacts"
+            [href]="c.href"
+            target="_blank"
+            [style.--c-color]="c.color"
+          >
+            <span class="ci-icon">{{ c.icon }}</span>
+            <div class="ci-body">
+              <span class="ci-label">{{ c.label }}</span>
+              <span class="ci-value">{{ c.value }}</span>
+            </div>
+            <span class="ci-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-3d">
+        <canvas #contactCanvas class="contact-canvas"></canvas>
+        <span class="c3d-hint">Reach out anytime</span>
+      </div>
+
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="tb-dot red"></span>
+          <span class="tb-dot yellow"></span>
+          <span class="tb-dot green"></span>
+          <span class="tb-title">yassine-portfolio ~</span>
+        </div>
+        <div class="term-body">
+          <div class="term-line" *ngFor="let line of terminalLines">
+            <span class="tl-prompt">{{ line.prompt }}</span>
+            <span class="tl-cmd">{{ line.cmd }}</span>
+            <p class="tl-output" [class.tl-accent]="line.accent">
+              {{ line.output }}
+            </p>
+          </div>
+          <div class="term-cursor">
+            <span class="tc-prompt">$</span>
+            <span class="tc-blink">▋</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

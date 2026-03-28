@@ -1,0 +1,57 @@
+<section id="about">
+  <div class="container">
+    <p class="section-label">01. About Me</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">
+          Building systems<br />
+          <span class="accent">that endure.</span>
+        </h2>
+
+        <p>
+          I'm a Full-Stack Engineer passionate about clean architecture and
+          performance. I specialize in
+          <strong>Spring Boot</strong> microservices,
+          <strong>Java Desktop</strong> application,
+          <strong>Angular</strong> frontends, and cloud-native infrastructure on
+          AWS.
+        </p>
+        <p>
+          With 3+ years of experience, I've contributed to projects in Finance.
+        </p>
+        <p>
+          Off-hours you'll find me solving algorithmic puzzles on LeetCode or
+          tinkering with 3D graphics.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item" *ngFor="let s of stats">
+            <span class="stat-val">{{ s.value }}</span>
+            <span class="stat-lbl">{{ s.label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dna-wrap">
+        <canvas #aboutCanvas class="dna-canvas"></canvas>
+        <div class="dna-label">
+          <span class="dl-dot"></span>
+          <span class="dl-text">DNA of Code</span>
+        </div>
+      </div>
+
+      <div class="lang-card">
+        <p class="section-label">Languages</p>
+        <div class="lang-list">
+          <div class="lang-row" *ngFor="let l of languages">
+            <div class="lang-top">
+              <span class="lang-name">{{ l.name }}</span>
+              <span class="lang-badge" [ngClass]="l.cls">{{ l.level }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

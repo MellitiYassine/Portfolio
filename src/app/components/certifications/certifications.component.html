@@ -1,0 +1,58 @@
+<section id="certifications">
+  <div class="container">
+    <p class="section-label">05. Certifications</p>
+    <h2 class="section-title">AWS <span class="accent">Certified</span></h2>
+
+    <div class="cert-layout">
+      <div class="cert-3d">
+        <canvas #certCanvas class="cert-canvas"></canvas>
+        <div class="cert-3d-label">
+          <span class="c3l-brand">Amazon Web Services</span>
+          <span class="c3l-badge">2 Active Certs</span>
+        </div>
+      </div>
+
+      <div class="cert-stack">
+        <div
+          class="cert-card"
+          *ngFor="let c of certifications"
+          [style.--cert-color]="c.color"
+        >
+          <div class="cc-stripe"></div>
+          <div class="cc-body">
+            <div class="cc-top">
+              <span class="cc-icon">{{ c.icon }}</span>
+              <div class="cc-brand">
+                <span class="cc-aws">AWS</span>
+                <span class="cc-short">{{ c.shortName }}</span>
+              </div>
+              <span class="cc-active">✓ Active</span>
+            </div>
+            <h3 class="cc-name">{{ c.name }}</h3>
+            <div class="cc-meta">
+              <span class="cc-period">{{ c.period }}</span>
+            </div>
+            <div class="cc-id">
+              <span class="cc-id-label">Validation ID</span>
+              <code class="cc-id-val">{{ c.validationId }}</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="extras-section">
+          <p class="section-label" style="margin-bottom: 1rem">
+            Extracurricular
+          </p>
+          <div class="extra-item" *ngFor="let e of extras">
+            <span class="extra-icon">{{ e.icon }}</span>
+            <div class="extra-body">
+              <h4 class="extra-role">{{ e.role }}</h4>
+              <p class="extra-org">{{ e.org }}</p>
+              <span class="extra-period">{{ e.period }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

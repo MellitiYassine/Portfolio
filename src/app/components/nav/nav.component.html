@@ -1,0 +1,53 @@
+<nav class="navbar" [class.scrolled]="scrolled">
+  <div class="nav-inner container">
+    <a href="#intro" class="logo"> YM<span class="logo-dot">.</span> </a>
+
+    <ul class="nav-links">
+      <li *ngFor="let link of navLinks">
+        <a
+          [href]="link.href"
+          [class.active]="activeSection === link.href.slice(1)"
+        >
+          {{ link.label }}
+        </a>
+      </li>
+    </ul>
+
+    <a (click)="scrollToBottom()" class="hire-btn">
+      <span>Hire Me</span>
+    </a>
+
+    <button
+      class="burger"
+      (click)="toggleMenu()"
+      [class.open]="menuOpen"
+      aria-label="Toggle menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-drawer" [class.open]="menuOpen">
+    <ul>
+      <li *ngFor="let link of navLinks; let i = index">
+        <a
+          [href]="link.href"
+          (click)="closeMenu()"
+          [style.animation-delay]="i * 0.05 + 's'"
+        >
+          <span class="m-num">0{{ i + 1 }}</span>
+          {{ link.label }}
+        </a>
+      </li>
+    </ul>
+    <a
+      href="mailto:mellitiyassine11@gmail.com"
+      class="mobile-cta"
+      (click)="closeMenu()"
+    >
+      Get In Touch
+    </a>
+  </div>
+</nav>

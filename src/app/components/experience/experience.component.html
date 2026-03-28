@@ -1,0 +1,49 @@
+<section id="experience">
+  <div class="container">
+    <p class="section-label">02. Experience</p>
+    <h2 class="section-title">Where I've <span class="accent">Worked</span></h2>
+
+    <div class="exp-layout">
+      <div class="tab-list" role="tablist">
+        <button
+          *ngFor="let job of jobs; let i = index"
+          class="tab-btn"
+          [class.active]="activeJob === i"
+          [style.--tab-color]="job.color"
+          (click)="select(i)"
+          role="tab"
+        >
+          <span class="tab-num">0{{ i + 1 }}</span>
+          <span class="tab-co">{{ job.company }}</span>
+          <span class="tab-arrow" *ngIf="activeJob === i">›</span>
+        </button>
+      </div>
+
+      <div class="job-panel" *ngIf="jobs[activeJob] as job">
+        <div class="job-header">
+          <div>
+            <h3 class="job-role">
+              {{ job.role }}
+              <span class="job-at"> </span>
+              <span class="job-company" [style.color]="job.color">{{
+                job.project
+              }}</span>
+            </h3>
+            <div class="job-meta">
+              <span class="job-period">{{ job.period }}</span>
+              <span class="job-badge" *ngIf="job.current">● Current</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="bullet-list">
+          <li *ngFor="let b of job.bullets">{{ b }}</li>
+        </ul>
+
+        <div class="tag-row">
+          <span class="tag" *ngFor="let t of job.tags">{{ t }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

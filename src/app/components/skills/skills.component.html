@@ -1,0 +1,34 @@
+<section id="skills">
+  <div class="container">
+    <p class="section-label">03. Skills</p>
+    <h2 class="section-title">
+      Tools &amp; <span class="accent">Technologies</span>
+    </h2>
+
+    <div class="orb-strip">
+      <canvas #skillsCanvas class="orbs-canvas"></canvas>
+      <div class="orb-overlay">
+        <span class="orb-tag" *ngFor="let g of skillGroups"
+          >{{ g.icon }} {{ g.name }}</span
+        >
+      </div>
+    </div>
+
+    <div class="skills-grid">
+      <div
+        class="skill-card"
+        *ngFor="let g of skillGroups"
+        [style.--card-color]="g.color"
+      >
+        <div class="sc-header">
+          <span class="sc-icon">{{ g.icon }}</span>
+          <span class="sc-name">{{ g.name }}</span>
+          <span class="sc-count">{{ g.skills.length }}</span>
+        </div>
+        <div class="sc-chips">
+          <span class="sc-chip" *ngFor="let s of g.skills">{{ s }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

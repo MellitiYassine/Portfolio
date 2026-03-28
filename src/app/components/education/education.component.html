@@ -1,0 +1,47 @@
+<section id="education">
+  <div class="container">
+    <p class="section-label">04. Education</p>
+    <h2 class="section-title">
+      Academic <span class="accent">Background</span>
+    </h2>
+
+    <div class="edu-layout">
+      <div class="poly-wrap">
+        <canvas #eduCanvas class="poly-canvas"></canvas>
+        <div class="poly-label">
+          <span class="pl-line"></span>
+          <span class="pl-text">Knowledge Structure</span>
+          <span class="pl-line"></span>
+        </div>
+      </div>
+
+      <div class="edu-cards">
+        <div
+          class="edu-card"
+          *ngFor="let e of education; let i = index"
+          [style.--edu-color]="e.color"
+        >
+          <div class="ec-top">
+            <div class="ec-icon-wrap">
+              <span class="ec-icon">{{ e.icon }}</span>
+            </div>
+            <div class="ec-meta">
+              <span class="ec-short" [style.color]="e.color">{{
+                e.shortName
+              }}</span>
+              <span class="ec-period">{{ e.period }}</span>
+            </div>
+          </div>
+
+          <h3 class="ec-degree">{{ e.degree }}</h3>
+          <p class="ec-school">{{ e.school }}</p>
+          <p class="ec-desc">{{ e.description }}</p>
+
+          <div class="ec-bar">
+            <div class="ec-fill" [style.background]="e.color"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
